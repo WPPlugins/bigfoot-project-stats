@@ -1,0 +1,82 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "bigfoot-project-stats/card",
+  "version": "0.7.0",
+  "title": "Bigfoot Project Stats: Status Card",
+  "description": "Show selected statistics for a WordPress.org project.",
+  "category": "widgets",
+  "textdomain": "bigfoot-project-stats",
+  "icon": "chart-bar",
+  "attributes": {
+    "type": {
+      "type": "string",
+      "default": ""
+    },
+    "slug": {
+      "type": "string",
+      "default": ""
+    },
+    "show_meta": {
+      "type": "boolean",
+      "default": true
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "name",
+        "downloaded",
+        "active_installs",
+        "version",
+        "last_updated"
+      ]
+    },
+    "appearance": {
+      "type": "string",
+      "default": "plain"
+    },
+    "columns": {
+      "type": "integer",
+      "default": 1
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true,
+      "gradients": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalFontWeight": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "editorScript": "ibfbps-editor",
+  "style": "ibfbps-stats",
+  "keywords": [
+    "project status card",
+    "plugin",
+    "theme"
+  ]
+}

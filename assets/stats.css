@@ -1,0 +1,45 @@
+.ibfbps-card, .ibfbps-tile { box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.ibfbps-card .ibfbps-project-name { margin-block: 0 .6em; }
+.ibfbps-metrics { margin: 0; }
+.ibfbps-metrics > div { margin-block: .4em; min-width: 0; }
+.ibfbps-metrics dt { font-weight: inherit; }
+.ibfbps-metrics dd { margin: 0; font-weight: 600; }
+:where(.ibfbps-meta, .ibfbps-status) { margin-block: .6em 0; }
+/* Beat generic theme paragraph defaults, not explicit native root typography. */
+:is(.ibfbps-card, .ibfbps-tile, .ibfbps-inline, .ibfbps-source) .ibfbps-meta { font-size: .825em; }
+:is(.ibfbps-card, .ibfbps-tile, .ibfbps-inline, .ibfbps-source) .ibfbps-status { font-size: 1em; }
+.ibfbps-meta a:not(:where(.has-link-color *, [class*="wp-elements-"] *)) { color: inherit; }
+.ibfbps-meta a { text-decoration: underline; text-underline-offset: .12em; }
+.ibfbps-meta a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ibfbps-inline, .ibfbps-inline .ibfbps-meta, .ibfbps-inline .ibfbps-status, .ibfbps-source { display: inline; }
+.ibfbps-inline, .ibfbps-source { overflow-wrap: anywhere; }
+/* Native block supports win. The editor wrapper owns the frame; SSR owns the contents. */
+.ibfbps-preview-wrap :is(.ibfbps-card, .ibfbps-tile) { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: inherit; font: inherit; }
+:where(.ibfbps-appearance-outline, .ibfbps-appearance-soft):not(:where(.ibfbps-preview-wrap *)) {
+	border: 1px solid currentColor;
+	border-color: color-mix(in srgb, currentColor 24%, transparent);
+	border-radius: .5rem;
+	padding: clamp(.75rem, 3%, 1rem);
+}
+:where(.ibfbps-appearance-soft):not(:where(.ibfbps-preview-wrap *)) {
+	background-color: transparent;
+	background-color: color-mix(in srgb, currentColor 5%, transparent);
+}
+:where(.ibfbps-appearance-outline, .ibfbps-appearance-soft) .ibfbps-metrics dd { font-variant-numeric: tabular-nums; }
+:where(.ibfbps-card.ibfbps-appearance-outline, .ibfbps-card.ibfbps-appearance-soft) :where(.ibfbps-project-name) { font-size: 1.125em; }
+:where(.ibfbps-card.ibfbps-appearance-outline, .ibfbps-card.ibfbps-appearance-soft) .ibfbps-metrics dd { font-size: 1.25em; }
+:where(.ibfbps-tile.ibfbps-appearance-outline, .ibfbps-tile.ibfbps-appearance-soft) .ibfbps-metrics dd { font-size: 1.75em; font-weight: 700; }
+:where(.ibfbps-appearance-outline, .ibfbps-appearance-soft) .ibfbps-metrics dt { font-size: .875em; }
+:where(.ibfbps-columns-2, .ibfbps-columns-3) { container: ibfbps-card / inline-size; contain-intrinsic-inline-size: 12rem; }
+:where(.ibfbps-card.ibfbps-appearance-outline, .ibfbps-card.ibfbps-appearance-soft, .ibfbps-columns-2, .ibfbps-columns-3) .ibfbps-metrics { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+:where(.ibfbps-card.ibfbps-appearance-outline, .ibfbps-card.ibfbps-appearance-soft, .ibfbps-columns-2, .ibfbps-columns-3) .ibfbps-metrics > div { margin-block: 0; }
+@container ibfbps-card (min-width: 25rem) {
+	:where(.ibfbps-columns-2, .ibfbps-columns-3) .ibfbps-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container ibfbps-card (min-width: 38rem) {
+	:where(.ibfbps-columns-3) .ibfbps-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+:where(.ibfbps-icon) { display: inline-block; vertical-align: middle; width: 1.25em; height: 1.25em; flex: none; }
+@media (forced-colors: active) {
+	.ibfbps-meta a { color: LinkText; }
+}
